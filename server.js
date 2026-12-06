@@ -200,7 +200,14 @@ function createServer({
 function createMailSender() {
   const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS } = process.env;
   const port = Number(SMTP_PORT);
-  if (!SMTP_HOST || !Number.isInteger(port) || !SMTP_USER || !SMTP_PASS) {
+  const missingSettings = [
+    !SMTP_HOST && "SMTP_HOST",
+    !Number.isInteger(port) && "SMTP_PORT",
+    !SMTP_USER && "SMTP_USER",
+    !SMTP_PASS && "SMTP_PASS",
+  ].filter(Boolean);
+  if (missingSettings.length) {
+    console.error(`SMTP configuration is missing or invalid: ${missingSettings.join(", ")}`);
     return null;
   }
 

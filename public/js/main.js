@@ -35,9 +35,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".site-nav");
   const currentPage = window.location.pathname.split("/").pop();
+  const isNewsArticle = /^news-\d+\.html$/.test(currentPage);
 
   navigation?.querySelectorAll("a").forEach((link) => {
-    if (link.getAttribute("href") === currentPage || (!currentPage && link.getAttribute("href") === "index.html")) {
+    if (
+      link.getAttribute("href") === currentPage ||
+      (isNewsArticle && link.pathname.endsWith("/news.html")) ||
+      (!currentPage && link.getAttribute("href") === "index.html")
+    ) {
       link.setAttribute("aria-current", "page");
     }
   });
