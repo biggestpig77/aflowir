@@ -97,6 +97,33 @@ test("serves the homepage and its assets", async () => {
     assert.ok(responses.every((response) => response.status === 200));
     assert.match(await responses[0].text(), /AFLOW IRAN/);
 
+    const newsArticle = await fetch(`${baseUrl}/news-4.html`);
+    const newsArticleContent = await newsArticle.text();
+    assert.match(newsArticleContent, /<link rel="canonical" href="https:\/\/aflowir\.vercel\.app\/news-4\.html">/);
+    assert.match(newsArticleContent, /<title>آموزش کار با Kling AI؛ ساخت ویدیو با هوش مصنوعی<\/title>/);
+    assert.match(newsArticleContent, /<meta name="description" content="آموزش کامل کار با Kling AI به زبان ساده؛ از ثبت‌نام و ساخت ویدیو با متن و عکس تا نوشتن پرامپت حرفه‌ای و رفع مشکلات رایج\.">/);
+    assert.match(newsArticleContent, /آموزش کامل کار با Kling AI/);
+
+    const newsIndex = await fetch(`${baseUrl}/news.html`);
+    assert.match(await newsIndex.text(), /href="news-4\.html"/);
+
+    const verification = await fetch(`${baseUrl}/google7a2b5859b2aabacf.html`);
+    assert.equal(verification.status, 200);
+    assert.equal((await verification.text()).trim(), "google-site-verification: google7a2b5859b2aabacf.html");
+
+    const sitemap = await fetch(`${baseUrl}/sitemap.xml`);
+    assert.equal(sitemap.status, 200);
+    assert.match(sitemap.headers.get("content-type"), /application\/xml/);
+    const sitemapContent = await sitemap.text();
+    assert.match(sitemapContent, /https:\/\/aflowir\.vercel\.app\/news-3\.html/);
+    assert.match(sitemapContent, /https:\/\/aflowir\.vercel\.app\/news-4\.html/);
+    assert.doesNotMatch(sitemapContent, /google7a2b5859b2aabacf/);
+
+    const robots = await fetch(`${baseUrl}/robots.txt`);
+    assert.equal(robots.status, 200);
+    assert.match(robots.headers.get("content-type"), /text\/plain/);
+    assert.match(await robots.text(), /Sitemap: https:\/\/aflowir\.vercel\.app\/sitemap\.xml/);
+
     const asset = await fetch(`${baseUrl}/css/variables.css`);
     assert.equal(asset.status, 200);
     assert.match(asset.headers.get("content-type"), /text\/css/);

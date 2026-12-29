@@ -19,3 +19,10 @@ Run the automated server tests with `npm test`.
 4. Open the deployed site and submit a test reservation. If it fails, check the Vercel function logs and verify the SMTP values with your mail provider.
 
 Never commit `.env` or expose SMTP credentials in client-side code. If an SMTP app password may have been exposed, revoke it and use a newly generated password in Vercel.
+
+## Get the site into Google Search
+
+1. Deploy the site to its final public domain. The Google verification HTML file must be reachable at `https://YOUR-DOMAIN/google7a2b5859b2aabacf.html`; it is included in `public/` so Vercel publishes it.
+2. In [Google Search Console](https://search.google.com/search-console/), add the site as a URL-prefix property using the exact `https://` domain and verify ownership with the HTML file method.
+3. After verification, submit `https://YOUR-DOMAIN/sitemap.xml` from the Sitemaps section in Search Console. Use URL Inspection for the homepage and request indexing; repeat for important pages.
+4. Make sure the pages are public and useful, and link them from one another. Google decides whether and when to index pages; requesting indexing does not guarantee inclusion or ranking.
