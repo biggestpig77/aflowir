@@ -1,4 +1,32 @@
 document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".copy-prompt-button").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const prompt = button.closest(".prompt-card").querySelector("code")?.textContent.trim();
+      if (!prompt) return;
+
+      try {
+        await navigator.clipboard.writeText(prompt);
+        const originalText = button.textContent;
+        button.textContent = "کپی شد";
+        button.dataset.copied = "true";
+        window.setTimeout(() => {
+          button.textContent = originalText;
+          delete button.dataset.copied;
+        }, 1800);
+      } catch {
+        const textArea = document.createElement("textarea");
+        textArea.value = prompt;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.append(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+        button.textContent = "کپی شد";
+      }
+    });
+  });
+
   const bookingForm = document.querySelector("#booking-form");
   bookingForm?.addEventListener("submit", async (event) => {
     event.preventDefault();

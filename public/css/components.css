@@ -706,7 +706,9 @@
 }
 
 .news-page {
+	width: min(calc(100% - 40px), 900px);
 	max-width: 900px;
+	min-width: 0;
 	padding-top: 76px;
 	padding-bottom: 100px;
 	text-align: right;
@@ -773,10 +775,28 @@
 }
 
 .news-article {
+	min-width: 0;
 	padding: clamp(24px, 5vw, 48px);
 	border: 1px solid var(--border-color);
 	border-radius: 22px;
 	background: linear-gradient(145deg, #ffffff, #f8faff);
+}
+
+.news-article pre {
+	max-width: 100%;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.news-article .table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.news-article table {
+	width: 100%;
+	border-collapse: collapse;
 }
 
 .news-article h1 {
@@ -788,6 +808,138 @@
 .news-article p {
 	color: var(--text-light);
 	line-height: 2.2;
+}
+
+.prompt-topic {
+	margin: 38px 0;
+	padding: 22px;
+	border: 1px solid var(--border-color);
+	border-radius: 18px;
+	background: #ffffff;
+	box-shadow: 0 10px 30px rgba(19, 39, 68, 0.055);
+}
+
+.prompt-topic h2 {
+	margin: 0 0 14px;
+	color: var(--text-color);
+	font-size: clamp(1.12rem, 3vw, 1.38rem);
+	line-height: 1.8;
+}
+
+.prompt-image-placeholder {
+	margin: 0 0 16px;
+	padding: 12px;
+	display: flex;
+	justify-content: center;
+	border: 1px dashed rgba(23, 54, 95, 0.28);
+	border-radius: 14px;
+	background:
+		linear-gradient(135deg, rgba(23, 54, 95, 0.035), rgba(79, 131, 187, 0.08)),
+		#f8faff;
+	color: var(--text-light);
+	font-size: 13px;
+}
+
+.prompt-image-placeholder img {
+	display: block;
+	width: min(100%, 260px);
+	aspect-ratio: 1;
+	object-fit: contain;
+	border-radius: 10px;
+}
+
+.prompt-card {
+	overflow: hidden;
+	border: 1px solid rgba(23, 54, 95, 0.14);
+	border-radius: 14px;
+	background: #f6f8fb;
+}
+
+.prompt-card-header {
+	min-height: 46px;
+	padding: 8px 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	border-bottom: 1px solid rgba(23, 54, 95, 0.10);
+}
+
+.prompt-card-header strong {
+	font-size: 13px;
+}
+
+.copy-prompt-button {
+	min-height: 36px;
+	padding: 7px 12px;
+	border: 1px solid rgba(23, 54, 95, 0.22);
+	border-radius: 9px;
+	background: #ffffff;
+	color: var(--primary-color);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 800;
+	cursor: pointer;
+	transition: background 180ms ease, border-color 180ms ease;
+}
+
+.copy-prompt-button:hover {
+	border-color: var(--primary-color);
+	background: #edf3fa;
+}
+
+.copy-prompt-button:focus-visible {
+	outline: 2px solid var(--primary-color);
+	outline-offset: 2px;
+}
+
+.prompt-card pre {
+	margin: 0;
+	padding: 16px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	word-break: normal;
+}
+
+.prompt-card code {
+	color: #26384f;
+	font-family: Consolas, "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+	.news-page {
+		padding-top: 44px;
+		padding-inline: 14px;
+	}
+
+	.news-article {
+		padding: 18px 14px;
+		border-radius: 16px;
+	}
+
+	.prompt-topic {
+		margin: 26px 0;
+		padding: 14px;
+		border-radius: 14px;
+	}
+
+	.prompt-image-placeholder {
+		padding: 10px;
+	}
+
+	.prompt-image-placeholder img {
+		width: min(100%, 220px);
+	}
+
+	.prompt-card-header {
+		align-items: center;
+	}
+
+	.prompt-card pre {
+		padding: 12px;
+	}
 }
 
 .news-back-link {
